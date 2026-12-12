@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For my treasure</title>
+<meta name="claude:search" content="A romantic phone page that tells someone she is beautiful and treasured. Tap a jewel to open it, tap gems to read compliments, and finish with a shower of hearts. Emerald, gold and rose.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--velvet:#0b332f;--deep:#061f1d;--gold:#e9c478;--rose:#f4a9b8;--pearl:#fff5ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--deep)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at 50% 0,var(--velvet),var(--deep) 70%);color:var(--pearl);font:400 17px/1.6 Figtree,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(2.8rem,14vw,3.8rem)}
+h2{font-size:2.1rem;color:var(--gold)}
+main{max-width:430px;margin:auto}
+section{padding:56px 26px}
+.hero{min-height:92svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--pearl);outline-offset:4px}
+#jewel{width:min(62vw,250px);animation:beat 2.2s ease-in-out infinite;filter:drop-shadow(0 0 34px #f4a9b866)}
+#jewel svg{width:100%;display:block}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}}
+#rest{display:none}
+.open #rest{display:block}
+.gems{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:30px 0}
+.gem{aspect-ratio:1;display:grid;place-items:center}
+.gem i{width:62%;aspect-ratio:1;transform:rotate(45deg);border-radius:8px;background:conic-gradient(from 20deg,var(--c),#fff 12%,var(--c) 30%,#0006 55%,var(--c) 75%,#fff8,var(--c));box-shadow:0 0 22px var(--c);transition:transform .5s}
+.gem[aria-pressed=true] i{transform:rotate(225deg) scale(1.2)}
+#note{min-height:150px;font:1.45rem/1.4 Gloock,Georgia,serif}
+.letter{background:var(--pearl);color:#2a2320;border-radius:180px 180px 18px 18px;padding:74px 28px 34px;border:6px double var(--gold)}
+.letter p{margin-top:16px}
+#love{background:var(--gold);color:var(--deep);font-weight:600;border-radius:99px;padding:18px 34px;margin-top:34px}
+.fall{position:fixed;top:-40px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+#desk{display:none}
+@media (min-width:700px) and (pointer:fine){main{display:none}#desk{display:block;padding:40vh 20px}}
+@media (prefers-reduced-motion:reduce){#jewel{animation:none}.gem i{transition:none}}
+</style>
+</head>
+<body>
+<p id="desk">This one is made for your phone, beautiful. Open the link there.</p>
+<main>
+<section class="hero">
+<h1 id="hi">Hey, beautiful</h1>
+<button id="jewel" aria-label="Open your surprise">
+<svg viewBox="0 0 200 180"><path fill="#f4a9b8" d="M100 172 12 80V40l34-28h34l20 22 20-22h34l34 28v40Z"/><path fill="#ffd3dc" d="M46 12 62 58 12 40ZM154 12l-16 46 50-18ZM62 58l38-24 38 24Z"/><path fill="#d96c88" d="m62 58 38 114L12 80V40ZM138 58l-38 114 88-92V40Z"/><path fill="#ec8aa1" d="M62 58h76l-38 114Z"/></svg>
+</button>
+<p id="hint">Tap the jewel.</p>
+</section>
+<div id="rest">
+<section>
+<h2>The epitome of perfection</h2>
+<p>Tap each jewel.</p>
+<div class="gems" id="gems"></div>
+<p id="note" aria-live="polite">Go on, pick one.</p>
+</section>
+<section lang="ig">
+<h2>Asa Nwa</h2>
+<p lang="en">beautiful girl</p>
+<h2 style="margin-top:28px">Omalicha Nwa</h2>
+<p lang="en">gorgeous one</p>
+<h2 style="margin-top:28px">Oriakum</h2>
+<p lang="en">my treasured woman</p>
+<h2 style="margin-top:28px">Ọla edo m</h2>
+<p lang="en">my gold</p>
+</section>
+<section>
+<div class="letter">
+<h2 style="color:#0b332f">A paragon of beauty</h2>
+<p>Yours is a beauty that transcends mortal bounds.</p>
+<p>Poets would run out of words and painters would put down their brushes.</p>
+<p>You are the standard by which lovely things are measured.</p>
+</div>
+<button id="love">One more thing</button>
+<p id="end" aria-live="polite" style="margin-top:20px"></p>
+<div style="margin-top:48px;border-top:1px solid var(--gold);padding-top:32px">
+<p>Jessie baby, I made this because you matter to me. I care about you deeply, more than a quick “you look nice” can say. I hope it makes you smile, and that you remember it on the days you forget how special you are.</p>
+<p style="margin-top:20px;font:1.4rem Gloock,Georgia,serif;color:var(--gold)">With love,<br>Chisomaga Praise</p>
+</div>
+</section>
+</div>
+</main>
+<script>
+const NAME = "Jessie baby";
+if (NAME) document.getElementById("hi").textContent = "Hey, " + NAME;
+const truths = [
+["#f4a9b8","Your smile","Radiance so rare the sun takes notes."],
+["#6fd3b0","Your eyes","Two jewels no crown on earth could match."],
+["#e9c478","Your heart","A grace as deep as your beauty is high."],
+["#8fb8ff","Your laugh","A melody the heavens would envy."],
+["#c9a2ff","Your mind","Brilliance and beauty in perfect harmony."],
+["#ff9d7a","All of you","A masterpiece that can never be repeated."]];
+truths.forEach(([c,t,m])=>{
+  const b=document.createElement("button");
+  b.className="gem";b.style.setProperty("--c",c);b.innerHTML="<i></i>";
+  b.setAttribute("aria-label",t);b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{b.setAttribute("aria-pressed","true");note.innerHTML="<span style='color:"+c+"'>"+t+"</span><br>"+m};
+  gems.append(b);
+});
+function shower(){
+  for(let i=0;i<36;i++){
+    const h=document.createElement("span");h.className="fall";
+    h.textContent=["💖","✨","💎","🌹"][i%4];
+    h.style.cssText=`left:${Math.random()*95}vw;font-size:${16+Math.random()*22}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()}s`;
+    document.body.append(h);setTimeout(()=>h.remove(),5200);
+  }
+}
+jewel.onclick=()=>{document.body.classList.add("open");hint.textContent="Now scroll down.";shower()};
+love.onclick=()=>{shower();end.textContent="Flawless, timeless, and truly a treasure."};
+</script>
+</body>
+</html>
